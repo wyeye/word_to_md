@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "word-to-md"
+version = "0.1.0"
+description = "Windows client to convert Word (.docx) to Markdown with extracted images."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "beautifulsoup4>=4.12.0",
+  "markdownify>=0.11.6",
+  "mammoth>=1.6.0",
+]
+
+[project.optional-dependencies]
+winword = ["pywin32>=306"]
+dev = ["pyinstaller>=6.0.0"]
+
+[project.scripts]
+word-to-md = "word_to_md.cli:main"
+
+[project.gui-scripts]
+word-to-md-gui = "word_to_md.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
